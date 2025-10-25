@@ -114,3 +114,8 @@ export function getBestBowlingAverage(minWickets = 50) {
     );
     return eligiblePlayers.sort((a, b) => a.bowlingAverage - b.bowlingAverage)[0];
 }
+
+//using post request
+export function postplayer(player){
+    pakistanCricketPlayers.push(player);
+}

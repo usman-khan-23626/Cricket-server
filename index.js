@@ -1,8 +1,8 @@
 import express from 'express';
 
-import { getAllPlayers, getHighestRunScorer,getPlayerById,getPlayersByRole,getHighestWicketTaker,getHighestIndividualScore,getBestBowlingFigures} from "./module.js" 
+import { getAllPlayers, getHighestRunScorer,getPlayerById,getPlayersByRole,getHighestWicketTaker,getHighestIndividualScore,getBestBowlingFigures,postplayer} from "./module.js" 
 const app = express();
-
+app.use(express.json());
 // Define a basic route
 app.get('/', (req, res) => {
   res.send('Welcom to Pakistan Cricket Team Info Server');
@@ -15,7 +15,7 @@ app.get('/highestscorer',(req, res) => {
   res.send(getHighestRunScorer());
 });
 app.get('/playerbyid',(req, res) => {
-  res.send(getPlayerById(3));
+  res.send(getPlayerById(12));
 });
 app.get('/playerbyrole',(req, res) => {
   res.send(getPlayersByRole("All-rounder"));
@@ -30,7 +30,11 @@ app.get('/highest-indiviual-scoror',(req, res) => {
 app.get('/best-bowling',(req, res) => {
   res.send(getBestBowlingFigures());
 });
-
+app.post('/player',(req,res)=>{
+  const newplayer = req.body;
+  postplayer(newplayer);
+  res.send(newplayer);
+});
 
 // Start the server and listen on the specified port
 app.listen(3000, () => {
